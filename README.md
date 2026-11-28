@@ -21,6 +21,10 @@ Nothing is uploaded by hand. Pushing a tag equal to a `release` of [`models.json
 
 To rebuild locally, run `node scripts/build.mjs granite-r2-q8_0`; the SHA-256 should be the same.
 
+## Maintenance
+
+Dependabot checks GitHub Actions dependencies weekly. Model sources and converter revisions are pinned in `models.json` and are updated deliberately with their checksums.
+
 ## Licenses
 
 - **Model files**: each model's weights keep their own license, recorded in `models.json` and included in its release. granite-embedding-97m-multilingual-r2 is Copyright IBM Corp., under the Apache License 2.0. The converted files are a modification (format and 8-bit quantization), as `NOTICE.txt` states.
