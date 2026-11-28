@@ -21,6 +21,18 @@ Nothing is uploaded by hand. Pushing a tag equal to a `release` of [`models.json
 
 To rebuild locally, run `node scripts/build.mjs granite-r2-q8_0`; the SHA-256 should be the same.
 
+## Site for web applications
+
+Release assets cannot be downloaded by a web page from another site: GitHub sends them without CORS headers. The same files are therefore served, **unchanged**, on this repository's GitHub Pages site, which allows cross-origin requests:
+
+- `https://semanticatlas.github.io/semantic-atlas-models/index.json`: the published models;
+- `https://semanticatlas.github.io/semantic-atlas-models/<release>/manifest.json`: for each file its name, size and SHA-256, and, for files over 50 MiB, the ordered list of parts (each under 100 MB, the limit of GitHub Pages) with their size and SHA-256; plus the license, the source and the converter;
+- the files themselves, and the release's `LICENSE-*.txt`, `NOTICE.txt` and `SHA256SUMS`.
+
+For `granite-r2-q8_0-v1`, the weights are `granite-r2-q8_0.gguf.part-000` (52,428,800 bytes) and `granite-r2-q8_0.gguf.part-001` (51,137,152 bytes). Concatenated in order they give `granite-r2-q8_0.gguf` (SHA-256 `719ab1b3…caf29`): a client must check the SHA-256 of the reassembled file, as pinned in its own code, before use.
+
+[The site workflow](.github/workflows/pages.yml) builds it with `node scripts/build-site.mjs site` from the release assets (checked against `models.json`, parts checked to reassemble), on demand and whenever a release is published. No tracking, no cookies, no external resources.
+
 ## Maintenance
 
 Dependabot checks GitHub Actions dependencies weekly. Model sources and converter revisions are pinned in `models.json` and are updated deliberately with their checksums.

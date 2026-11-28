@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Site for web applications on GitHub Pages (CORS allowed): the files of every release, unchanged, the weights split into parts under 100 MB, with a manifest giving the size and SHA-256 of every file and part (`scripts/build-site.mjs`, workflow `pages.yml`, on demand and on each release).
+
 - Weekly Dependabot updates for GitHub Actions.
 
 ### Fixed
