@@ -1,0 +1,28 @@
+{
+	"granite-r2-q8_0": {
+		"release": "granite-r2-q8_0-v1",
+		"name": "granite-embedding-97m-multilingual-r2, Q8_0 (Semantic Atlas conversion)",
+		"license": "Apache-2.0",
+		"copyright": "Copyright IBM Corp. (ibm-granite/granite-embedding-97m-multilingual-r2)",
+		"modelType": "modernbert",
+		"dims": 384,
+		"maxTokens": 512,
+		"pooling": "cls",
+		"prefix": { "query": "", "passage": "" },
+		"source": {
+			"repo": "ibm-granite/granite-embedding-97m-multilingual-r2",
+			"revision": "835ad14087e140460703cf0fae09f97d469d65c2",
+			"files": {
+				"model.safetensors": { "size": 194889568, "sha256": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be" },
+				"config.json": { "size": 1216, "sha256": "de948b0bdc6f356afad7a84b276d8dd7e7fe10fb9add1bb5e610621c28e41ebc" },
+				"tokenizer.json": { "size": 25301672, "sha256": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f" }
+			}
+		},
+		"converter": { "repo": "https://github.com/SemanticAtlas/semantic-atlas-engine", "tag": "v0.2.0", "package": "semantic-atlas-convert" },
+		"assets": {
+			"granite-r2-q8_0.gguf": { "from": "convert", "size": 103565952, "sha256": "83cdf689f3615575020831129c9d8f74183a1735a544ae9d1abe4d489079c945" },
+			"granite-r2-tokenizer.json": { "from": "tokenizer.json", "size": 25301672, "sha256": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f" },
+			"granite-r2-config.json": { "from": "config.json", "size": 1216, "sha256": "de948b0bdc6f356afad7a84b276d8dd7e7fe10fb9add1bb5e610621c28e41ebc" }
+		}
+	}
+}

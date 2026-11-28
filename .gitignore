@@ -1,0 +1,13 @@
+# gitallow: ignore everything, then allow explicitly what belongs to the repository.
+*
+!*/
+
+!/.gitignore
+!/.editorconfig
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+!/models.json
+!/licenses/**
+!/scripts/**
+!/.github/**

@@ -1,0 +1,49 @@
+name: Release a model
+
+# Pushing a tag equal to a "release" value of models.json builds that model from its pinned
+# sources, checks every asset against models.json, attests the build and publishes the release.
+on:
+    push:
+        tags:
+            - '*-v*'
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            id-token: write
+            attestations: write
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: 24
+            - name: Model of this tag
+              id: model
+              run: |
+                  key=$(node -e "const m=require('./models.json');const t=process.argv[1];const k=Object.keys(m).find(k=>m[k].release===t);if(!k)process.exit(1);console.log(k)" "${GITHUB_REF_NAME}")
+                  echo "key=$key" >> "$GITHUB_OUTPUT"
+            - name: Build and check the assets
+              run: node scripts/build.mjs "${{ steps.model.outputs.key }}" "dist/${GITHUB_REF_NAME}"
+            - name: Attest build provenance
+              uses: actions/attest@v4
+              with:
+                  subject-path: dist/${{ github.ref_name }}/*
+            - name: Publish the release
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  node -e "
+                  const m=require('./models.json')[process.argv[1]];
+                  const lines=[
+                  '**'+m.name+'**',
+                  '',
+                  'Built by CI from https://huggingface.co/'+m.source.repo+' at revision '+m.source.revision+', converted by '+m.converter.package+' ('+m.converter.repo+', tag '+m.converter.tag+'). Every asset is checked against models.json; see SHA256SUMS and the build attestation.',
+                  '',
+                  'Weights: '+m.copyright+', '+m.license+' license (LICENSE-'+m.license+'.txt, NOTICE.txt).',
+                  '',
+                  '| Asset | Size (bytes) | SHA-256 |','|---|--:|---|',
+                  ...Object.entries(m.assets).map(([n,a])=>'| '+n+' | '+a.size+' | '+a.sha256+' |')];
+                  require('fs').writeFileSync('notes.md',lines.join('\n')+'\n');" "${{ steps.model.outputs.key }}"
+                  gh release create "${GITHUB_REF_NAME}" dist/"${GITHUB_REF_NAME}"/* --title "${GITHUB_REF_NAME}" --notes-file notes.md
