@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The manifest check accepts underscores in release names.
+
 ## granite-r2-q8_0-v1 - 2026-11-28
 
 ### Added

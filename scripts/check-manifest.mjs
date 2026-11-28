@@ -9,7 +9,7 @@ for (const [key, m] of Object.entries(manifest)) {
 	const need = (cond, what) => {
 		if (!cond) errors.push(`${key}: ${what}`);
 	};
-	need(/^[a-z0-9-]+-v\d+$/.test(m.release ?? ''), 'release must look like <name>-v<n>');
+	need(/^[a-z0-9_-]+-v\d+$/.test(m.release ?? ''), 'release must look like <name>-v<n>');
 	need(!releases.has(m.release), 'release must be unique');
 	releases.add(m.release);
 	need(existsSync(new URL(`../licenses/${m.license}.txt`, import.meta.url)), `licenses/${m.license}.txt missing`);
